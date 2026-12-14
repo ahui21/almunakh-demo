@@ -239,7 +239,7 @@ export function Dashboard() {
         </div>
 
         <footer className="foot caption">
-          <p>Sample data. The airline, the storm, and every figure on this page are invented to show how the dashboard reads. They are not customer results, and nothing here is live.</p>
+          <p>Sample data. We made up this airline, this storm, and these figures to show how the product works. They are not customer results, and nothing here is live.</p>
           <p><a className="link" href="https://almunakh.com">almunakh.com</a> · <a className="link" href="mailto:contact@almunakh.com">contact@almunakh.com</a> · New York City</p>
         </footer>
       </main>
