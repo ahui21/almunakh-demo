@@ -1,3 +1,0 @@
-'use client';
-
-// ... rest of the current Map.tsx code ... 
