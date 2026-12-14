@@ -62,7 +62,7 @@ h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; 
 .icon-btn:hover:not(:disabled) { border-color: var(--muted); }
 
 /* ---- top bar ---- */
-.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--s4); padding: 12px var(--gutter); background: rgba(4, 7, 13, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--s4); padding: 12px max(var(--gutter), calc((100vw - 1760px) / 2 + var(--gutter))); background: rgba(4, 7, 13, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .lockup { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--display); letter-spacing: -.02em; }
 .lockup svg { width: 24px; height: 24px; }
 .sample { display: flex; align-items: center; gap: var(--s3); margin-right: auto; min-width: 0; }
