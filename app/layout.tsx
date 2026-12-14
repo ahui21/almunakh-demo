@@ -1,54 +1,34 @@
-import './globals.css';
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { Header } from '@/components/layout/Header';
-import { Sidebar } from '@/components/layout/Sidebar';
-import 'leaflet/dist/leaflet.css';
-import { Toaster } from "@/components/ui/toaster";
-import { cn } from '@/lib/utils';
-import { SpeedInsightsProvider } from '@/components/providers/SpeedInsightsProvider';
-import { MobileProvider } from '@/components/providers/MobileProvider';
+import type { Metadata, Viewport } from 'next'
+import { Inter, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
-  fallback: ['system-ui', 'arial'],
-  preload: true,
-  adjustFontFallback: true,
-});
+const text = Inter({ subsets: ['latin'], variable: '--font-text' })
+const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
+
+const title = 'Almunakh demo: a sample climate risk dashboard'
+const description =
+  'A sample of the Almunakh executive dashboard for a fictional airline. Move through the days before a hurricane, open the early warnings, and apply the recommended actions to see the estimated exposure change.'
 
 export const metadata: Metadata = {
-  title: 'Almunakh - Climate Impact Dashboard',
-  description: 'Monitor and analyze environmental impact metrics',
-};
+  metadataBase: new URL('https://demo.almunakh.com'),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title, description, url: 'https://demo.almunakh.com', siteName: 'Almunakh', locale: 'en_US', type: 'website',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'The Almunakh sample dashboard: a globe with a hurricane approaching an airline hub, beside the estimated exposure.' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.jpg'] },
+}
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#04070d' }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-      </head>
-      <body className={inter.className}>
-        <MobileProvider>
-          <div className="flex h-screen">
-            <Sidebar />
-            <div className="flex-1 flex flex-col ml-52">
-              <Header />
-              <main className="flex-1 overflow-auto bg-gray-50 p-4">
-                {children}
-              </main>
-            </div>
-          </div>
-        </MobileProvider>
-        <Toaster />
-        <SpeedInsightsProvider />
+    <html lang="en" className={`${text.variable} ${display.variable} ${mono.variable}`}>
+      <body>
+        {children}
+        <SpeedInsights />
       </body>
     </html>
-  );
+  )
 }
