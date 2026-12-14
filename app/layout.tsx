@@ -22,10 +22,17 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#04070d' }
 
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Almunakh demo', url: 'https://demo.almunakh.com', description,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', isAccessibleForFree: true,
+  publisher: { '@type': 'Organization', '@id': 'https://almunakh.com/#organization', name: 'Almunakh', url: 'https://almunakh.com/' },
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${text.variable} ${display.variable} ${mono.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
         <SpeedInsights />
       </body>
