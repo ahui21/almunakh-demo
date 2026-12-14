@@ -31,6 +31,9 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${text.variable} ${display.variable} ${mono.variable}`}>
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
